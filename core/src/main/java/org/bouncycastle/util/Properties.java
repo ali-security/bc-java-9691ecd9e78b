@@ -45,6 +45,16 @@ public class Properties
     public static final String X509_ALLOW_LENIENT_RFC822_NAME = "org.bouncycastle.x509.allow_lenient_rfc822_name";
 
     /**
+     * If set to "true", the BC CertPath validator, X509RevocationChecker and PKIXCertPathReviewer
+     * will attempt to download CRLs over the network using URIs from each certificate's CRL
+     * Distribution Points extension when no CRL on the supplied PKIXParameters can satisfy the
+     * lookup. PKIXCertPathReviewer only does so for a certificate whose issuer chain verifies back
+     * to a trust anchor. Default (unset / "false") preserves the behaviour of relying entirely on
+     * caller-supplied CRLs. Read via {@link #isOverrideSet(String)}.
+     */
+    public static final String X509_ENABLE_CRLDP = "org.bouncycastle.x509.enableCRLDP";
+
+    /**
      * Upper bound on the PBKDF2 iteration count honoured when deriving the integrity-MAC key of a
      * BCFKS keystore during load. The KDF runs on parameters taken from the (not-yet-verified)
      * keystore, so an unbounded iteration count is a pre-integrity CPU-exhaustion vector. Default
